@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Townsend.BrassBirmingham.Client.Domain;
 using Townsend.BrassBirmingham.Client.Domain.Player;
 
@@ -14,4 +16,17 @@ public sealed class ServerGameState(GameState gameState, int playerCount)
     public IList<string> Deck { get; } = new List<string>();
     
     public IReadOnlyCollection<PrivatePlayer> PrivatePlayerInfo { get; } = new PrivatePlayer[playerCount];
+
+    public ServerGameState DeepCopy()
+    {
+        var serialised = JsonSerializer.Serialize(PublicGameState, new JsonSerializerOptions
+        {
+            IncludeFields = true,
+            Converters =
+            {
+                new JsonStringEnumConverter()
+            }
+        });
+        return JsonSerializer.Deserialize<ServerGameState>(serialised)!;
+    }
 }

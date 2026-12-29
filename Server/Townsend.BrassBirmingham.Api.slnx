@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="..\Shared\Townsend.BrassBirmingham.Client\Townsend.BrassBirmingham.Client.csproj" />
+  <Project Path="Api/Townsend.BrassBirmingham.Api.csproj" />
+</Solution>

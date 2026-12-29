@@ -10,4 +10,13 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\Shared\Townsend.BrassBirmingham.Client\Townsend.BrassBirmingham.Client.csproj" />
+      <ProjectReference Include="..\Townsend.BrassBirmingham.Core\Townsend.BrassBirmingham.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
 </Project>

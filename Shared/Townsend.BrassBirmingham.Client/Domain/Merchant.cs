@@ -5,7 +5,16 @@ namespace Townsend.BrassBirmingham.Client.Domain;
 /// </summary>
 public sealed class Merchant
 {
-    public Merchant(MerchantType type)
+    public Merchant(MerchantType type) : this(type, true) { }
+
+    public readonly MerchantType Type;
+
+    public readonly bool HasBeer;
+
+    public Merchant WithHasBeer(bool hasBeer)
+        => new (Type, hasBeer);
+
+    private Merchant(MerchantType type, bool hasBeer)
     {
         if (!Enum.IsDefined(type))
         {
@@ -13,11 +22,8 @@ public sealed class Merchant
         }
         
         Type = type;
+        HasBeer = hasBeer;
     }
-
-    public MerchantType Type { get; set; }
-    
-    public bool HasBeer { get; set; }
     
     public enum MerchantType
     {

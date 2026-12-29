@@ -5,7 +5,7 @@ namespace Townsend.BrassBirmingham.Client.Domain;
 /// </summary>
 public sealed class Building
 {
-    public Building(BuildingType type, int level, int owner, int resourceCount = 0)
+    public Building(BuildingType type, int level, int owner)
     {
         if (!Enum.IsDefined(type))
         {
@@ -15,26 +15,30 @@ public sealed class Building
         Type = type;
         Level = level;
         Owner = owner;
-        ResourceCount = resourceCount;
+        ResourceCount = 0;
+        Flipped = false;
     }
+
+    public Building WithFlipped(bool flipped)
+        => new (Type, Level, Owner, ResourceCount, flipped);
+
+    public Building WithResourceCount(int resourceCount)
+        => new (Type, Level, Owner, resourceCount, Flipped);
+
+    public readonly BuildingType Type;
+
+    public readonly int Level;
+
+    public readonly int ResourceCount;
+
+    public readonly bool Flipped;
+
+    public readonly int Owner;
     
-    public BuildingType Type { get; init; }
-
-    public int Level { get; }
-
-    public int ResourceCount { get; set; }
-
-    public bool Flipped { get; set; }
-
-    public int Owner { get; }
-    
-    public enum BuildingType
+    private Building(BuildingType type, int level, int owner, int resourceCount, bool flipped) 
+        : this(type, level, owner)
     {
-        BoxFactory,
-        CottonMill,
-        Brewery,
-        Pottery,
-        IronWorks,
-        CoalMine
-    }   
+        ResourceCount = resourceCount;
+        Flipped = flipped;
+    }
 }

@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="..\Shared\Client\Townsend.SteamStaffordshire.Client.csproj" />
-  <Project Path="Api\Townsend.SteamStaffordshire.Api.csproj" />
-  <Project Path="Core\Townsend.SteamStaffordshire.Core.csproj" />
-</Solution>

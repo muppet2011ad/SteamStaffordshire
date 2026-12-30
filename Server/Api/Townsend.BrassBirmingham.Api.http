@@ -1,11 +1,11 @@
-@Townsend.BrassBirmingham.Api_HostAddress = http://localhost:5019
+@Townsend.SteamStaffordshire.Api_HostAddress = http://localhost:5019
 
-GET {{Townsend.BrassBirmingham.Api_HostAddress}}/openapi/v1.json
+GET {{Townsend.SteamStaffordshire.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{Townsend.BrassBirmingham.Api_HostAddress}}/weatherforecast/
+GET {{Townsend.SteamStaffordshire.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###

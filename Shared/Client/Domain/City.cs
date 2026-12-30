@@ -1,4 +1,4 @@
-namespace Townsend.BrassBirmingham.Client.Domain;
+namespace Townsend.SteamStaffordshire.Client.Domain;
 
 /// <summary>
 /// Represents a buildable location on the map

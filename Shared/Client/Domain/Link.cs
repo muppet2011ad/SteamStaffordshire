@@ -1,4 +1,4 @@
-namespace Townsend.BrassBirmingham.Client.Domain;
+namespace Townsend.SteamStaffordshire.Client.Domain;
 
 public sealed class Link(int owner, params IReadOnlyCollection<string> cities)
 {

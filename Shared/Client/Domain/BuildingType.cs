@@ -1,4 +1,4 @@
-namespace Townsend.BrassBirmingham.Client.Domain;
+namespace Townsend.SteamStaffordshire.Client.Domain;
 
 public enum BuildingType
 {

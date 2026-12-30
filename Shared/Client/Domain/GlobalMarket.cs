@@ -1,4 +1,4 @@
-namespace Townsend.BrassBirmingham.Client.Domain;
+namespace Townsend.SteamStaffordshire.Client.Domain;
 
 /// <summary>
 /// Represents the global market for iron and coal

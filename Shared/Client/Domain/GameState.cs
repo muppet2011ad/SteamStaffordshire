@@ -1,6 +1,6 @@
-using Townsend.BrassBirmingham.Client.Domain.Player;
+using Townsend.SteamStaffordshire.Client.Domain.Player;
 
-namespace Townsend.BrassBirmingham.Client.Domain;
+namespace Townsend.SteamStaffordshire.Client.Domain;
 
 /// <summary>
 /// Represents all dynamic information about the current game state that is publicly visible to all

@@ -7,7 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\Shared\Townsend.BrassBirmingham.Client\Townsend.BrassBirmingham.Client.csproj" />
+      <ProjectReference Include="..\..\Shared\Client\Townsend.SteamStaffordshire.Client.csproj" />
     </ItemGroup>
 
 </Project>

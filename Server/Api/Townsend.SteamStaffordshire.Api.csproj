@@ -11,8 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\Shared\Townsend.BrassBirmingham.Client\Townsend.BrassBirmingham.Client.csproj" />
-      <ProjectReference Include="..\Townsend.BrassBirmingham.Core\Townsend.BrassBirmingham.Core.csproj" />
+      <ProjectReference Include="..\Core\Townsend.SteamStaffordshire.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>

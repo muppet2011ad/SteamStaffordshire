@@ -1,4 +1,4 @@
-namespace Townsend.BrassBirmingham.Client.Domain.Player;
+namespace Townsend.SteamStaffordshire.Client.Domain.Player;
 
 /// <summary>
 /// All elements of a player's state that are considered public information

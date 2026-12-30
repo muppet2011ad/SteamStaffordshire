@@ -1,6 +1,6 @@
-using Townsend.BrassBirmingham.Client.Domain.Player;
+using Townsend.SteamStaffordshire.Client.Domain.Player;
 
-namespace Townsend.BrassBirmingham.Client.Domain;
+namespace Townsend.SteamStaffordshire.Client.Domain;
 
 public sealed class ClientGameState(ServerGameState gameState, int player)
 {

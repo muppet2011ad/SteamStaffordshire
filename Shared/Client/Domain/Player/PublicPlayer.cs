@@ -11,6 +11,24 @@ public sealed class PublicPlayer()
     public PublicPlayer WithSpent(int spent)
         => new(Money, spent, BuiltOrDeveloped);
 
+    public PublicPlayer WithBuiltOrDeveloped(BuildingType type, Func<int, int> getNewBuiltOrDeveloped)
+    {
+        ArgumentNullException.ThrowIfNull(getNewBuiltOrDeveloped);
+
+        if (!Enum.IsDefined(type))
+        {
+            throw new ArgumentOutOfRangeException(nameof(type));
+        }
+        
+        var newValue = getNewBuiltOrDeveloped(BuiltOrDeveloped[type]);
+
+        var newBuiltOrDeveloped = BuiltOrDeveloped.ToDictionary();
+        
+        newBuiltOrDeveloped[type] = newValue;
+        
+        return new (Money, Spent, newBuiltOrDeveloped);
+    }
+    
     public PublicPlayer WithBuiltOrDeveloped
         (Func<IReadOnlyDictionary<BuildingType, int>, IDictionary<BuildingType, int>> getNewBuiltOrDeveloped)
     {

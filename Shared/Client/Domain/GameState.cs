@@ -102,7 +102,7 @@ public sealed class GameState
             throw new ArgumentException("Contained null", nameof(getNewCities));
         }
         
-        if (!(newCities.Keys.Count == Markets.Keys.Count() && newCities.Keys.SequenceEqual(Markets.Keys)))
+        if (!(newCities.Keys.Count == Cities.Keys.Count() && newCities.Keys.SequenceEqual(Cities.Keys)))
         {
             throw new ArgumentException("Added or removed cities", nameof(getNewCities));
         }
@@ -115,7 +115,7 @@ public sealed class GameState
         ArgumentNullException.ThrowIfNull(city);
         ArgumentNullException.ThrowIfNull(getNewCity);
 
-        return WithCities(markets =>
+        return WithCities(cities =>
         {
             if (!Cities.TryGetValue(city, out var oldCity))
             {
@@ -129,7 +129,7 @@ public sealed class GameState
                 throw new ArgumentException("Returned null", nameof(getNewCity));
             }
 
-            var newCities = markets.ToDictionary();
+            var newCities = cities.ToDictionary();
 
             newCities[city] = newCity;
 

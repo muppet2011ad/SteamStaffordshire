@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Townsend.SteamStaffordshire.Client.Domain;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace Townsend.SteamStaffordshire.Client.Domain;
 /// <param name="size">Number of slots in the location</param>
 public sealed class City(int size)
 {
-    public City WithBuildings(Func<Building?[], Building?[]> getNewBuildings)
+    public City WithBuildings(Func<ImmutableArray<Building?>, IEnumerable<Building?>> getNewBuildings)
     {
         ArgumentNullException.ThrowIfNull(getNewBuildings);
         
@@ -17,20 +19,20 @@ public sealed class City(int size)
             throw new ArgumentException("Returned null", nameof(getNewBuildings));
         }
 
-        if (newBuildings.Length != Buildings.Length)
+        newBuildings = newBuildings.ToArray();
+
+        if (newBuildings.Count() != Buildings.Length)
         {
             throw new ArgumentException("Changed number of slots in city", nameof(getNewBuildings));
         }
 
-        return new(newBuildings.ToArray());
+        return new([.. newBuildings]);
     }
 
-    private City(Building?[] buildings) : this(buildings.Length)
+    private City(ImmutableArray<Building?> buildings) : this(buildings.Length)
     {
-        ArgumentNullException.ThrowIfNull(buildings);
-
-        Buildings = buildings.ToArray();
+        Buildings = [.. buildings];
     }
     
-    public readonly Building?[] Buildings = [.. Enumerable.Range(0, size).Select(Building? (_) => null)];
+    public readonly ImmutableArray<Building?> Buildings = [.. Enumerable.Range(0, size).Select(Building? (_) => null)];
 }

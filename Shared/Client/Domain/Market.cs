@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Townsend.SteamStaffordshire.Client.Domain;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace Townsend.SteamStaffordshire.Client.Domain;
 /// <param name="size">Number of slots in the location</param>
 public sealed class Market(int size)
 {
-    public Market WithMerchants(Func<Merchant?[], Merchant?[]> getNewMerchants)
+    public Market WithMerchants(Func<ImmutableArray<Merchant?>, IEnumerable<Merchant?>> getNewMerchants)
     {
         ArgumentNullException.ThrowIfNull(getNewMerchants);
         
@@ -17,20 +19,20 @@ public sealed class Market(int size)
             throw new ArgumentException("Returned null", nameof(getNewMerchants));
         }
 
-        if (newMerchants.Length != Merchants.Length)
+        newMerchants = newMerchants.ToArray();
+
+        if (newMerchants.Count() != Merchants.Length)
         {
             throw new ArgumentException("Changed number of slots in market", nameof(getNewMerchants));
         }
 
-        return new(newMerchants.ToArray());
+        return new([..newMerchants]);
     }
 
-    private Market(Merchant?[] merchants) : this(merchants.Length)
+    private Market(ImmutableArray<Merchant?> merchants) : this(merchants.Length)
     {
-        ArgumentNullException.ThrowIfNull(Merchants);
-
-        Merchants = Merchants.ToArray();
+        Merchants = merchants;
     }
     
-    public readonly Merchant?[] Merchants = [.. Enumerable.Range(0, size).Select(Merchant? (_) => null)];
+    public readonly ImmutableArray<Merchant?> Merchants = [.. Enumerable.Range(0, size).Select(Merchant? (_) => null)];
 }

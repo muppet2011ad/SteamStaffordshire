@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Tests/">
+    <Project Path="..\..\Tests\Townsend.SteamStaffordshire.Core.Tests.Unit\Townsend.SteamStaffordshire.Core.Tests.Unit.csproj" />
+  </Folder>
+  <Project Path="Api\Townsend.SteamStaffordshire.Api.csproj" />
+  <Project Path="Core\Townsend.SteamStaffordshire.Core.csproj" />
+</Solution>

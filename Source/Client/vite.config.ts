@@ -9,6 +9,12 @@ export default defineConfig({
   server: {
     port: 8080,
     open: true,
+    proxy: {
+      "/api": {
+        target: "http://localhost:5019",
+        rewrite: (path) => path.replace(/^\/api/, '')
+      }
+    }
   },
   build: {
     // PixiJS and React together are larger than Vite's 500 kB default

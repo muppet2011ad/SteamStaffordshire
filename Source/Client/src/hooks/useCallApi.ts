@@ -1,20 +1,18 @@
 import { ZodType } from "zod"
 
-const useCallApi = async (path: string, method: "GET", options: {responseType?: ZodType} = {}) => {
+const useCallApi = async <ResponseType extends ZodType>
+    (method: "GET", path: string, options: {responseType: ResponseType}) => 
+{
     let baseUrl = "";
 
     if (import.meta.env.DEV) {
-        baseUrl = "http://localhost:5019/"
+        baseUrl = "api"
     }
 
-    const response = await fetch(path, {method});
+    const response = await fetch(`${baseUrl}/${path}`, {method});
 
     if (response.status >= 400) {
         throw new ApiCallError(await response.text(), response.status);
-    }
-
-    if (!options.responseType) {
-        return await response.text();
     }
 
     return await options.responseType.parseAsync(await response.json());

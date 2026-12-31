@@ -8,6 +8,7 @@ import {
 import { Application, extend, useApplication, useTick } from "@pixi/react";
 import { Assets, Sprite, Texture } from "pixi.js";
 import { useEffect, useRef, useState } from "react";
+import { useClientGameState } from "./hooks/useClientGameState";
 
 // extend tells @pixi/react which PixiJS classes it can render as <pixi* /> elements
 extend({ Sprite, View3D });
@@ -65,6 +66,8 @@ const BunnySprite = () => {
   const spriteRef = useRef<Sprite>(null);
   const [texture, setTexture] = useState(Texture.EMPTY);
 
+  const { getClientGameState } = useClientGameState("00000000-0000-0000-0000-000000000000", 0);
+
   useEffect(() => {
     Assets.load<Texture>("assets/bunny.png").then(setTexture);
   }, []);
@@ -80,7 +83,11 @@ const BunnySprite = () => {
     sprite.rotation += 0.1 * ticker.deltaTime;
   });
 
-  return <pixiSprite ref={spriteRef} texture={texture} anchor={0.5} />;
+  return <pixiSprite ref={spriteRef} 
+                     texture={texture} 
+                     anchor={0.5} 
+                     onClick={async () => console.log(await getClientGameState())} 
+                     interactive={true} />;
 };
 
 export default function App() {

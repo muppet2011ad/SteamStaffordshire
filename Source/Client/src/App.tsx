@@ -1,43 +1,67 @@
+import "@pixi/layout/react";
+import "@pixi/layout";
+import { LayoutContainer } from "@pixi/layout/components";
 import { Application, extend, useApplication } from "@pixi/react";
-import { ButtonContainer } from "@pixi/ui";
 import { Container, Graphics, Rectangle, Sprite, Text } from "pixi.js";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { useClientGameState } from "./hooks/useClientGameState";
 
 // extend tells @pixi/react which PixiJS classes it can render as <pixi* /> elements
-extend({ Sprite, Text, ButtonContainer, Container, Graphics });
+extend({ Sprite, Text, Container, Graphics, LayoutContainer });
 
-const TitleText = () => {
+const LayoutResizer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const layoutRef = useRef<Container>(null);
   const { app } = useApplication();
 
+  useEffect(() => {
+    const updateLayout = () => {
+      if (layoutRef.current) {
+        layoutRef.current.layout = {
+          width: app.screen.width,
+          height: app.screen.height,
+        };
+      }
+    };
+
+    // Set initial dimensions
+    updateLayout();
+
+    // Listen for subsequent resize events
+    app.renderer.on("resize", updateLayout);
+
+    return () => {
+      app.renderer.off("resize", updateLayout);
+    };
+  }, [app]);
+
+  return (
+    <pixiContainer ref={layoutRef} layout={{}}>
+      {children}
+    </pixiContainer>
+  );
+};
+
+const TitleText = () => {
   return (
     <pixiText
       anchor={0.5}
       text={"Steam: Staffordshire"}
-      style={{ fontFamily: "Computer Modern", fontSize: 32, fill: "#eeeeee" }}
-      position={{ x: app.screen.width / 2, y: app.screen.height / 2 }}
+      style={{
+        fontFamily: "Computer Modern",
+        fontSize: 32,
+        fill: "#eeeeee",
+      }}
+      layout={{
+        objectPosition: "center",
+      }}
     />
   );
 };
 
 const StateButton = () => {
-  const { app } = useApplication();
-  const containerRef = useRef<Container>(null);
-
-  useLayoutEffect(() => {
-    const container = containerRef.current;
-
-    if (!container) return;
-
-    const bounds = container.getLocalBounds();
-
-    container.pivot.set(
-      bounds.x + bounds.width * 0.5,
-      bounds.y + bounds.height * 0.5,
-    );
-  }, []);
-
   const { getClientGameState } = useClientGameState(
     "00000000-0000-0000-0000-000000000000",
     0,
@@ -45,16 +69,22 @@ const StateButton = () => {
 
   return (
     <pixiContainer
-      ref={containerRef}
-      position={{ x: app.screen.width / 2, y: (4 * app.screen.height) / 7 }}
       eventMode="static"
       cursor="pointer"
       onClick={async () => console.log(await getClientGameState())}
       hitArea={new Rectangle(0, 0, 200, 60)}
+      layout={{
+        objectPosition: "center",
+        width: 200,
+        height: 60,
+      }}
     >
       <pixiGraphics
         draw={(graphics) => {
-          graphics.roundRect(0, 0, 200, 60, 10).fill("darkgreen");
+          graphics
+            .roundRect(0, 0, 200, 60, 10)
+            .fill("darkgreen")
+            .stroke("black");
         }}
       />
       <pixiText
@@ -70,8 +100,21 @@ const StateButton = () => {
 export default function App() {
   return (
     <Application background="#444444" resizeTo={window} antialias>
-      <TitleText />
-      <StateButton />
+      <LayoutResizer>
+        <layoutContainer
+          layout={{
+            width: "100%",
+            height: "100%",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 20,
+          }}
+        >
+          <TitleText />
+          <StateButton />
+        </layoutContainer>
+      </LayoutResizer>
     </Application>
   );
 }
